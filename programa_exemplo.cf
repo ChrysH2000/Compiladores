@@ -1,16 +1,7 @@
-$ Verificar se o numero e primo
-Inteiro x <- 7, d <- x - 1;
-
-Enquanto d > 1 & x % d <> 0
+$ Somatorio de 1 ate n
+Inteiro n <- 50, soma <- 0, i <- 0;
+Para i em (n, 1, -1) $ De [1,n] incrementando em 1
 {
-    d <- d - 1;
+soma <- soma + i;
 }
-
-Se d = 1
-{
-    Imprimir(x + " e primo!\n");
-}
-Senao
-{
-    Imprimir(x + " nao e primo!\n");
-}
+Imprimir ("A soma de 1 ate " + n + " e igual a " + soma + "\n");
