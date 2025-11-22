@@ -35,22 +35,32 @@ public class Main {
             SymbolTable tabela = sem.analyze(program);
             System.out.println("Nenhum erro semântico encontrado!");
 
-            // Etapa 4: Geração de Código Assembly
-            System.out.println("\n🔹 Etapa 4: Geração de Código Assembly...");
-            CodeGenerator codegen = new CodeGenerator(tabela); // ✅ recebe SymbolTable
-            List<String> assemblyLines = codegen.generate(program); // ✅ recebe lista de statements
+            // Etapa 4: Compilação Interna
+            System.out.println("\n🔹 Etapa 4: Compilação Interna...");
+            CodeGenerator codegen = new CodeGenerator(tabela);
+            List<String> assemblyLines = codegen.generate(program);
 
             System.out.println("\n✅ Código Assembly Gerado:\n");
             for (String line : assemblyLines) {
                 System.out.println(line);
             }
-
-            // Etapa 5: Execução do Assembly
-            System.out.println("\n🔹 Etapa 5: Execução do Assembly...");
             VirtualMachine vm = new VirtualMachine(assemblyLines);
             vm.run();
 
-            System.out.println("\n✅ Compilação e execução concluídas com sucesso!");
+            System.out.println("\n✅ Compilação interna concluída com sucesso!");
+
+            System.out.println("\n🔹 Etapa 5: Geração de Assembly MIPS...");
+            ASMGenerator mipsGen = new ASMGenerator(tabela);
+            List<String> mipsLines = mipsGen.generate(program);
+
+            String asmOutput = "programa.asm";
+            Files.write(Path.of(asmOutput), mipsLines);
+
+            System.out.println("\n💾 Arquivo MIPS salvo como: " + asmOutput);
+            System.out.println("Use no RARS / SPIM para executar o programa.asm");
+            // ------------------------------------------------------------
+
+            System.out.println("\n✅ Compilação completa (VM + MIPS) concluída com sucesso!");
 
         } catch (IOException e) {
             System.err.println("❌ Erro ao ler o arquivo de entrada: " + e.getMessage());
